@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Single-page site: sections live in `src/components/site/*` and compose in `src/routes/index.tsx`; business facts (phone, address, hours, rating) live only in `src/lib/site.ts` so every section stays consistent.
+- Portfolio data lives in `src/lib/projects.ts`; photos are Lovable asset pointers under `src/assets/projects` — add new projects there, never stock images.
+- Estimator pricing logic is pure in `src/lib/estimator.ts` with tests beside it; change rates there and update the tests.
+- All leads go to WhatsApp via `whatsappLink()`; there is no backend, so nothing is stored.
