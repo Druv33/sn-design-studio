@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "43f4d196-4817-4758-bdef-d13914c6cd12",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/43f4d196-4817-4758-bdef-d13914c6cd12/crockery-unit-sage-glass.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/43f4d196-4817-4758-bdef-d13914c6cd12/crockery-unit-sage-glass.jpg",
-  "original_filename": "crockery-unit-sage-glass.jpg",
-  "size": 120647,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:10:33Z"
+  "created_at": "2026-11-21T11:10:33Z",
+  "original_filename": "crockery-unit-sage-glass.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/43f4d196-4817-4758-bdef-d13914c6cd12/crockery-unit-sage-glass.jpg",
+  "size": 120647,
+  "url": "/__l5e/assets-v1/43f4d196-4817-4758-bdef-d13914c6cd12/crockery-unit-sage-glass.jpg",
+  "version": 1
 }

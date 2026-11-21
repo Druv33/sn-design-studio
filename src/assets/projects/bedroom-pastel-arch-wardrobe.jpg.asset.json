@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1ad6b474-7781-473c-95c0-07602bcc63c4",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/1ad6b474-7781-473c-95c0-07602bcc63c4/bedroom-pastel-arch-wardrobe.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/1ad6b474-7781-473c-95c0-07602bcc63c4/bedroom-pastel-arch-wardrobe.jpg",
-  "original_filename": "bedroom-pastel-arch-wardrobe.jpg",
-  "size": 140829,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:10:11Z"
+  "created_at": "2026-11-21T11:10:11Z",
+  "original_filename": "bedroom-pastel-arch-wardrobe.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/1ad6b474-7781-473c-95c0-07602bcc63c4/bedroom-pastel-arch-wardrobe.jpg",
+  "size": 140829,
+  "url": "/__l5e/assets-v1/1ad6b474-7781-473c-95c0-07602bcc63c4/bedroom-pastel-arch-wardrobe.jpg",
+  "version": 1
 }

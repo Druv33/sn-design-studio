@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "38484be4-3459-446c-a53e-1ff31a7189d0",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/38484be4-3459-446c-a53e-1ff31a7189d0/living-arched-brass-partition.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/38484be4-3459-446c-a53e-1ff31a7189d0/living-arched-brass-partition.jpg",
-  "original_filename": "living-arched-brass-partition.jpg",
-  "size": 150846,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:11:26Z"
+  "created_at": "2026-11-21T11:11:26Z",
+  "original_filename": "living-arched-brass-partition.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/38484be4-3459-446c-a53e-1ff31a7189d0/living-arched-brass-partition.jpg",
+  "size": 150846,
+  "url": "/__l5e/assets-v1/38484be4-3459-446c-a53e-1ff31a7189d0/living-arched-brass-partition.jpg",
+  "version": 1
 }

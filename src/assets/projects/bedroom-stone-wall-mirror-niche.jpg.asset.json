@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d51fee40-f121-446d-8e5c-8a7a0c1b7b71",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/d51fee40-f121-446d-8e5c-8a7a0c1b7b71/bedroom-stone-wall-mirror-niche.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/d51fee40-f121-446d-8e5c-8a7a0c1b7b71/bedroom-stone-wall-mirror-niche.jpg",
-  "original_filename": "bedroom-stone-wall-mirror-niche.jpg",
-  "size": 227090,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:10:19Z"
+  "created_at": "2026-11-21T11:10:19Z",
+  "original_filename": "bedroom-stone-wall-mirror-niche.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/d51fee40-f121-446d-8e5c-8a7a0c1b7b71/bedroom-stone-wall-mirror-niche.jpg",
+  "size": 227090,
+  "url": "/__l5e/assets-v1/d51fee40-f121-446d-8e5c-8a7a0c1b7b71/bedroom-stone-wall-mirror-niche.jpg",
+  "version": 1
 }

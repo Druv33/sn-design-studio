@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "30d25736-b4c9-425a-8fcd-d99fbcb018db",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/30d25736-b4c9-425a-8fcd-d99fbcb018db/dining-onyx-table-crockery.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/30d25736-b4c9-425a-8fcd-d99fbcb018db/dining-onyx-table-crockery.jpg",
-  "original_filename": "dining-onyx-table-crockery.jpg",
-  "size": 201415,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:10:47Z"
+  "created_at": "2026-11-21T11:10:47Z",
+  "original_filename": "dining-onyx-table-crockery.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/30d25736-b4c9-425a-8fcd-d99fbcb018db/dining-onyx-table-crockery.jpg",
+  "size": 201415,
+  "url": "/__l5e/assets-v1/30d25736-b4c9-425a-8fcd-d99fbcb018db/dining-onyx-table-crockery.jpg",
+  "version": 1
 }

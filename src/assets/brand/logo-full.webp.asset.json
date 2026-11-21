@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "26545d4c-063e-405c-88b5-eeaf638de60b",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/26545d4c-063e-405c-88b5-eeaf638de60b/logo-full.webp",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/26545d4c-063e-405c-88b5-eeaf638de60b/logo-full.webp",
-  "original_filename": "logo-full.webp",
-  "size": 53524,
   "content_type": "image/webp",
-  "created_at": "2026-11-21T11:09:39Z"
+  "created_at": "2026-11-21T11:09:39Z",
+  "original_filename": "logo-full.webp",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/26545d4c-063e-405c-88b5-eeaf638de60b/logo-full.webp",
+  "size": 53524,
+  "url": "/__l5e/assets-v1/26545d4c-063e-405c-88b5-eeaf638de60b/logo-full.webp",
+  "version": 1
 }

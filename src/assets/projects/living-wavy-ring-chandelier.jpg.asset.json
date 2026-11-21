@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "182f7aa2-8428-4896-8382-d081d1f552c2",
-  "project_id": "87ac75e2-9f95-4919-89fa-a2dd3e68280e",
-  "url": "/__l5e/assets-v1/182f7aa2-8428-4896-8382-d081d1f552c2/living-wavy-ring-chandelier.jpg",
-  "r2_key": "a/v1/87ac75e2-9f95-4919-89fa-a2dd3e68280e/182f7aa2-8428-4896-8382-d081d1f552c2/living-wavy-ring-chandelier.jpg",
-  "original_filename": "living-wavy-ring-chandelier.jpg",
-  "size": 177010,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-21T11:11:32Z"
+  "created_at": "2026-11-21T11:11:32Z",
+  "original_filename": "living-wavy-ring-chandelier.jpg",
+  "project_id": "77806bbb-3309-4dd5-b5f2-b5e4a1690db7",
+  "r2_key": "a/v1/77806bbb-3309-4dd5-b5f2-b5e4a1690db7/182f7aa2-8428-4896-8382-d081d1f552c2/living-wavy-ring-chandelier.jpg",
+  "size": 177010,
+  "url": "/__l5e/assets-v1/182f7aa2-8428-4896-8382-d081d1f552c2/living-wavy-ring-chandelier.jpg",
+  "version": 1
 }
