@@ -1,3 +1,4 @@
+import { CLIENT_PROJECTS } from "./projects-client";
 import livingWavy from "@/assets/projects/living-wavy-ring-chandelier.jpg.asset.json";
 import livingArched from "@/assets/projects/living-arched-brass-partition.jpg.asset.json";
 import diningNiches from "@/assets/projects/dining-arched-niches-rattan-pendants.jpg.asset.json";
@@ -41,7 +42,7 @@ export type Project = {
   palette: string[];
 };
 
-export const PROJECTS: Project[] = [
+const BASE_PROJECTS: Project[] = [
   {
     id: "sage-ring-living",
     title: "The Sage Ring Living",
@@ -317,3 +318,5 @@ export const PROJECTS: Project[] = [
     palette: ["Lime Plaster", "Sage", "Marble", "Ivory"],
   },
 ];
+
+export const PROJECTS: Project[] = [...BASE_PROJECTS, ...CLIENT_PROJECTS];

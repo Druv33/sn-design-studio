@@ -19,7 +19,7 @@ export function Studio() {
           <div className="rounded-arch overflow-hidden border-[10px] border-cream bg-cream shadow-soft">
             <img
               src={founder.url}
-              alt="Founder and principal designer of SN Design Studio, seated in a woven chair"
+              alt="Bhupesh Siyag, founder and principal designer of SN Design Studio"
               loading="lazy"
               className="aspect-[4/5] w-full object-cover object-top"
             />
@@ -38,19 +38,28 @@ export function Studio() {
 
         <div>
           <Reveal>
-            <Eyebrow>Meet the Studio</Eyebrow>
+            <Eyebrow>Meet the Founder</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="display-lg mt-6 text-espresso">
-              Warm minimalism, <em className="text-copper-deep">honest</em> materials, timeless ergonomics.
+              Bhupesh Siyag
             </h2>
+            <p className="eyebrow mt-3 text-[0.62rem] text-copper-deep">Founder &amp; Principal Designer</p>
+            <blockquote className="font-display mt-8 border-l-2 border-copper pl-5 text-[1.6rem] italic leading-snug text-espresso md:text-[1.9rem]">
+              “Minimalistic yet elegant. Functional yet classy.”
+            </blockquote>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-7 text-[0.975rem] leading-[1.85] text-slate">
-              Founded in {STUDIO.since}, SN Design Studio — listed on Google as {STUDIO.googleName} — is led by its
-              founder and principal designer, who personally oversees every home from the first sketch to the final
-              styling. Our clients come to us for design; they stay for the way we execute: furniture, wallpaper,
-              flooring and lighting delivered with the finish of a showroom and the warmth of a family home.
+              Bhupesh Siyag started SN Design Studio — {STUDIO.googleName} on Google — in {STUDIO.since} with one belief:
+              a beautiful home should also be easy to live in. He designs each home around the family in it, the way
+              they cook, pray, rest and host, before choosing a single material.
+            </p>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p className="mt-5 text-[0.975rem] leading-[1.85] text-slate">
+              Design is only half the promise. From the first 3D view to the last cushion, Bhupesh personally reviews
+              every site, so the carpentry, lighting and finishes you approve are exactly what you receive.
             </p>
           </Reveal>
 

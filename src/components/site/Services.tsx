@@ -6,7 +6,7 @@ import { whatsappLink } from "@/lib/site";
 import { ServiceIcons } from "./icons";
 import { Reveal, SectionHeading } from "./ui";
 
-const SERVICES = [
+const SERVICES: { icon: (typeof ServiceIcons)[keyof typeof ServiceIcons]; title: string; body: string; image?: string; className?: string; cta?: string }[] = [
   {
     icon: ServiceIcons.turnkey,
     title: "Full Home Turnkey Interiors",
@@ -41,6 +41,20 @@ const SERVICES = [
     title: "3D Visualisation & Space Planning",
     body: "Furniture layouts and photorealistic 3D views, so you approve every corner before work begins.",
     className: "md:col-span-3 lg:col-span-1",
+  },
+  {
+    icon: ServiceIcons.planning,
+    title: "Commercial Design",
+    body: "Create inspiring workspaces that enhance productivity and reflect your brand's identity.",
+    cta: "Get Quote",
+    className: "md:col-span-3 lg:col-span-2",
+  },
+  {
+    icon: ServiceIcons.turnkey,
+    title: "Turnkey Projects",
+    body: "End-to-end design and execution solutions for a seamless, hassle-free experience.",
+    cta: "Get Quote",
+    className: "md:col-span-3 lg:col-span-2",
   },
 ];
 
@@ -97,12 +111,12 @@ export function Services() {
                   </h3>
                   <p className="mt-3 max-w-md text-[0.875rem] leading-[1.7] text-on-dark/70">{s.body}</p>
                   <a
-                    href={whatsappLink(`Hello SN Design Studio, I'm interested in ${s.title}.`)}
+                    href={whatsappLink(s.cta ? `Hello SN Design Studio, I want a quote for ${s.title}.` : `Hello SN Design Studio, I'm interested in ${s.title}.`)}
                     target="_blank"
                     rel="noreferrer"
                     className="eyebrow mt-6 inline-flex items-center gap-2 text-[0.6rem] text-copper-light transition-colors hover:text-on-dark"
                   >
-                    Enquire <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    {s.cta ?? "Enquire"} <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 </div>
               </Reveal>
