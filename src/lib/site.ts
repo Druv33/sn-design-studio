@@ -8,6 +8,8 @@ export const STUDIO = {
   whatsappNumber: "918980462685",
   addressLines: ["719, Isquare Corporate Park", "Science City Road, Sola", "Ahmedabad, Gujarat 380060"],
   addressOneLine: "719, Isquare Corporate Park, Science City Road, Sola, Ahmedabad, Gujarat 380060",
+  instagramUrl: "https://www.instagram.com/sn_interior_studio",
+  instagramHandle: "@sn_interior_studio",
   rating: 4.7,
   reviewCount: "38+",
   mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJZSoOkqyDXjkRJ8yNXkShmG4",

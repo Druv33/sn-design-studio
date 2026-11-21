@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import logoFull from "@/assets/brand/logo-full-flat.webp.asset.json";
 import { NAV_LINKS, STUDIO, whatsappLink } from "@/lib/site";
+import { Instagram } from "lucide-react";
 import { EASE, WhatsAppIcon } from "./ui";
 
 export function Footer() {
@@ -46,6 +47,14 @@ export function Footer() {
             {STUDIO.phoneDisplay}
           </a>
           <a
+            href={STUDIO.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 flex items-center gap-2 text-[0.85rem] text-on-dark/80 hover:text-copper-light"
+          >
+            <Instagram className="h-4 w-4" /> {STUDIO.instagramHandle}
+          </a>
+          <a
             href={STUDIO.mapsUrl}
             target="_blank"
             rel="noreferrer"
@@ -76,6 +85,22 @@ export function WhatsAppFab() {
   }, []);
   return (
     <AnimatePresence>
+      {show ? (
+        <motion.a
+          key="ig"
+          href={STUDIO.instagramUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="SN Interior Studio on Instagram"
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.9 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="fixed bottom-[5.25rem] right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-hairline-light bg-espresso text-cream shadow-float transition-transform duration-500 hover:-translate-y-0.5 sm:right-5"
+        >
+          <Instagram className="h-5 w-5" />
+        </motion.a>
+      ) : null}
       {show ? (
         <motion.a
           key="fab"
