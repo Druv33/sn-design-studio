@@ -1,4 +1,5 @@
 import { CLIENT_PROJECTS } from "./projects-client";
+import { UPDATE_PROJECTS } from "./projects-update";
 import livingWavy from "@/assets/projects/living-wavy-ring-chandelier.jpg.asset.json";
 import livingArched from "@/assets/projects/living-arched-brass-partition.jpg.asset.json";
 import diningNiches from "@/assets/projects/dining-arched-niches-rattan-pendants.jpg.asset.json";
@@ -24,6 +25,7 @@ export const CATEGORIES = [
   "Modular Kitchens",
   "Bedrooms",
   "Mandir & Foyers",
+  "Commercial",
 ] as const;
 
 export type Category = Exclude<(typeof CATEGORIES)[number], "All Projects">;
@@ -319,4 +321,4 @@ const BASE_PROJECTS: Project[] = [
   },
 ];
 
-export const PROJECTS: Project[] = [...BASE_PROJECTS, ...CLIENT_PROJECTS];
+export const PROJECTS: Project[] = [...UPDATE_PROJECTS.filter((p) => p.category === "Commercial"), ...BASE_PROJECTS, ...CLIENT_PROJECTS, ...UPDATE_PROJECTS.filter((p) => p.category !== "Commercial")];
