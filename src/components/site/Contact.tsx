@@ -1,3 +1,4 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -5,7 +6,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
 import { PROPERTY_TYPES } from "@/lib/estimator";
-import { STUDIO, whatsappLink } from "@/lib/site";
+
 import { btn, EASE, Reveal, SectionHeading, WhatsAppIcon } from "./ui";
 
 const schema = z.object({
@@ -24,6 +25,8 @@ type Errors = Partial<Record<keyof Form, string>>;
 const empty: Form = { name: "", phone: "", property: "", location: "", brief: "" };
 
 export function Contact() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
   const [form, setForm] = useState<Form>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<Form | null>(null);
@@ -67,13 +70,11 @@ export function Contact() {
     <section id="contact" className="bg-alabaster py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHeading
-          eyebrow="Book a Free Consultation"
+          eyebrow={c("Contact.1")}
           title={
-            <>
-              Let’s begin with <em className="text-copper-deep">your</em> home.
-            </>
+            <><SiteText id="Contact.2" /><em className="text-copper-deep"><SiteText id="Contact.3" /></em><SiteText id="Contact.4" /></>
           }
-          intro="Share a few details — we’ll call to understand your plans, then meet you at the studio or on site. No obligation."
+          intro={c("Contact.5")}
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
@@ -88,17 +89,12 @@ export function Contact() {
                   transition={{ duration: 0.6, ease: EASE }}
                   className="flex min-h-[420px] flex-col justify-center"
                 >
-                  <p className="eyebrow text-copper-deep">Details received</p>
-                  <h3 className="display-md mt-4 text-espresso">
-                    Thank you, {sent.name.split(" ")[0]}. One last tap.
-                  </h3>
-                  <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate">
-                    Send these details to our studio on WhatsApp for the fastest reply — usually the same working day.
-                  </p>
+                  <p className="eyebrow text-copper-deep"><SiteText id="Contact.6" /></p>
+                  <h3 className="display-md mt-4 text-espresso"><SiteText id="Contact.7" />{sent.name.split(" ")[0]}<SiteText id="Contact.8" /></h3>
+                  <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate"><SiteText id="Contact.9" /></p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a href={whatsappLink(waMessage)} target="_blank" rel="noreferrer" className={btn({ size: "lg" })}>
-                      <WhatsAppIcon /> Send on WhatsApp
-                    </a>
+                      <WhatsAppIcon /><SiteText id="Contact.10" /></a>
                     <button
                       type="button"
                       onClick={() => {
@@ -106,9 +102,7 @@ export function Contact() {
                         setForm(empty);
                       }}
                       className={btn({ variant: "outline", size: "lg" })}
-                    >
-                      Edit details
-                    </button>
+                    ><SiteText id="Contact.11" /></button>
                   </div>
                 </motion.div>
               ) : (
@@ -121,49 +115,47 @@ export function Contact() {
                   exit={{ opacity: 0 }}
                   className="grid gap-6 sm:grid-cols-2"
                 >
-                  <Field label="Full name" error={errors.name}>
+                  <Field label={c("Contact.12")} error={errors.name}>
                     <input value={form.name} onChange={set("name")} autoComplete="name" className={inputCls(!!errors.name)} />
                   </Field>
-                  <Field label="Phone / WhatsApp" error={errors.phone}>
+                  <Field label={c("Contact.13")} error={errors.phone}>
                     <input
                       value={form.phone}
                       onChange={set("phone")}
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="98XXX XXXXX"
+                      placeholder={c("Contact.14")}
                       className={inputCls(!!errors.phone)}
                     />
                   </Field>
-                  <Field label="Property type" error={errors.property}>
+                  <Field label={c("Contact.15")} error={errors.property}>
                     <select value={form.property} onChange={set("property")} className={inputCls(!!errors.property)}>
-                      <option value="">Select…</option>
+                      <option value=""><SiteText id="Contact.16" /></option>
                       {PROPERTY_TYPES.map((p) => (
                         <option key={p}>{p}</option>
                       ))}
                     </select>
                   </Field>
-                  <Field label="Location in Ahmedabad" error={errors.location}>
+                  <Field label={c("Contact.17")} error={errors.location}>
                     <input
                       value={form.location}
                       onChange={set("location")}
-                      placeholder="e.g. Bopal, Thaltej, Gandhinagar"
+                      placeholder={c("Contact.18")}
                       className={inputCls(!!errors.location)}
                     />
                   </Field>
-                  <Field label="Project brief (optional)" error={errors.brief} className="sm:col-span-2">
+                  <Field label={c("Contact.19")} error={errors.brief} className="sm:col-span-2">
                     <textarea
                       value={form.brief}
                       onChange={set("brief")}
                       rows={4}
-                      placeholder="Possession date, rooms, style you love…"
+                      placeholder={c("Contact.20")}
                       className={cn(inputCls(!!errors.brief), "h-auto resize-none py-3")}
                     />
                   </Field>
                   <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[0.75rem] text-slate">We never share your number. Free, no-obligation call.</p>
-                    <button type="submit" className={btn({ size: "lg" })}>
-                      Request Consultation
-                    </button>
+                    <p className="text-[0.75rem] text-slate"><SiteText id="Contact.21" /></p>
+                    <button type="submit" className={btn({ size: "lg" })}><SiteText id="Contact.22" /></button>
                   </div>
                 </motion.form>
               )}
@@ -173,8 +165,8 @@ export function Contact() {
           <Reveal delay={0.1} className="flex flex-col overflow-hidden rounded-[0.5rem] bg-espresso text-on-dark">
             <div className="grid gap-7 p-6 md:p-10">
               <div>
-                <p className="font-display text-[1.6rem] leading-tight">SN Design Studio</p>
-                <p className="eyebrow mt-1 text-[0.56rem] text-on-dark-muted">On Google as {STUDIO.googleName}</p>
+                <p className="font-display text-[1.6rem] leading-tight"><SiteText id="Contact.23" /></p>
+                <p className="eyebrow mt-1 text-[0.56rem] text-on-dark-muted"><SiteText id="Contact.24" />{STUDIO.googleName}</p>
               </div>
               <InfoRow icon={<MapPin className="h-4 w-4" strokeWidth={1.4} />}>
                 {STUDIO.addressLines.map((l) => (
@@ -200,20 +192,18 @@ export function Contact() {
               </InfoRow>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a href={STUDIO.directionsUrl} target="_blank" rel="noreferrer" className={btn({ variant: "light" })}>
-                  <Navigation className="h-4 w-4" strokeWidth={1.5} /> Get Directions
-                </a>
+                  <Navigation className="h-4 w-4" strokeWidth={1.5} /><SiteText id="Contact.25" /></a>
                 <a
                   href={whatsappLink("Hello SN Design Studio, I'd like to discuss my home interiors.")}
                   target="_blank"
                   rel="noreferrer"
                   className={btn({ variant: "outlineLight" })}
                 >
-                  <WhatsAppIcon /> WhatsApp
-                </a>
+                  <WhatsAppIcon /><SiteText id="Contact.26" /></a>
               </div>
             </div>
             <iframe
-              title="Map — SN Interior Studio, Isquare Corporate Park, Science City Road, Ahmedabad"
+              title={c("Contact.27")}
               src={STUDIO.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

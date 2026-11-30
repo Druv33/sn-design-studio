@@ -12,15 +12,20 @@ import { Reviews } from "@/components/site/Reviews";
 import { Services } from "@/components/site/Services";
 import { Studio } from "@/components/site/Studio";
 import { STUDIO } from "@/lib/site";
+import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
+import { getSiteContent } from "@/lib/content.functions";
+import { SiteContentProvider } from "@/lib/site-content";
 
-const TITLE = "SN Design Studio — Luxury Interior Designer in Science City, Ahmedabad";
+const TITLE = "SN Interior Studio — Luxury Residential & Commercial Interiors, Ahmedabad";
 const DESCRIPTION =
-  "SN Design Studio (SN Interior Studio) — 4.7★ rated residential & turnkey interior designers at Science City, Sola, Ahmedabad. Modular kitchens, bedrooms, mandir units & full-home interiors. Free consultation.";
+  "SN Interior Studio creates luxury residential and commercial interiors in Science City, Ahmedabad. Turnkey homes, modular kitchens and bespoke offices. Book a free consultation.";
+
+const contentOptions = queryOptions({queryKey: ["website-content"], queryFn: () => getSiteContent(), staleTime: 0});
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "InteriorDesigner",
-  name: "SN Design Studio",
+  name: "SN Interior Studio",
   alternateName: STUDIO.googleName,
   telephone: "+91-8980462685",
   foundingDate: String(STUDIO.since),
@@ -43,7 +48,8 @@ const jsonLd = {
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: ({context}) => context.queryClient.ensureQueryData(contentOptions),
+  head: ({loaderData}) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -53,15 +59,31 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
+      { name: "google-site-verification", content: "pJJBpldHH3wVZLYOuW3qnQJ_gEjCPnGF6tH1OmMctKI" },
+      { property: "og:url", content: "https://sninteriorstudio.com/" },
+      ...(loaderData?.content.hero.slides[0]?.src.startsWith("https://") ? [
+        {property: "og:image", content: loaderData.content.hero.slides[0].src},
+        {name: "twitter:image", content: loaderData.content.hero.slides[0].src},
+      ] : []),
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    links: [{rel: "canonical", href: "https://sninteriorstudio.com/"}],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      ...jsonLd,
+      alternateName: loaderData?.content.studio.name ?? STUDIO.name,
+      telephone: loaderData?.content.studio.phoneDisplay ?? STUDIO.phoneDisplay,
+      foundingDate: String(loaderData?.content.studio.since ?? STUDIO.since),
+      address: {...jsonLd.address, streetAddress: loaderData?.content.studio.addressOneLine ?? STUDIO.addressOneLine},
+      hasMap: loaderData?.content.studio.mapsUrl ?? STUDIO.mapsUrl,
+      sameAs: [loaderData?.content.studio.instagramUrl ?? STUDIO.instagramUrl],
+    }) }],
   }),
   component: Index,
 });
 
 function Index() {
+  const {data} = useSuspenseQuery(contentOptions);
   return (
-    <>
+    <SiteContentProvider content={data.content}>
       <Preloader />
       <Nav />
       <main>
@@ -77,6 +99,6 @@ function Index() {
       </main>
       <Footer />
       <WhatsAppFab />
-    </>
+    </SiteContentProvider>
   );
 }

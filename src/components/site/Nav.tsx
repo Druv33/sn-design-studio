@@ -1,13 +1,16 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import logoMono from "@/assets/brand/logo-mono.webp.asset.json";
-import logoMonoFlat from "@/assets/brand/logo-mono-flat.webp.asset.json";
+
+
 import { cn } from "@/lib/utils";
-import { NAV_LINKS, STUDIO, whatsappLink } from "@/lib/site";
+
 import { btn, EASE, WhatsAppIcon } from "./ui";
 
 export function Nav() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -38,7 +41,7 @@ export function Nav() {
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 md:px-10">
           <a href="#top" className="flex items-center gap-3" aria-label="SN Design Studio — home">
             <img
-              src={light ? logoMonoFlat.url : logoMono.url}
+              src={light ? asset("Nav.logoMonoFlat") : asset("Nav.logoMono")}
               alt=""
               width={44}
               height={39}
@@ -50,17 +53,13 @@ export function Nav() {
                   "font-display block text-[1.3rem] tracking-[0.01em] transition-colors duration-500",
                   light ? "text-on-dark" : "text-espresso",
                 )}
-              >
-                SN Design Studio
-              </span>
+              ><SiteText id="Nav.1" /></span>
               <span
                 className={cn(
                   "eyebrow mt-1 block text-[0.56rem] tracking-[0.3em] transition-colors duration-500",
                   light ? "text-on-dark-muted" : "text-slate",
                 )}
-              >
-                Interiors · Ahmedabad
-              </span>
+              ><SiteText id="Nav.2" /></span>
             </span>
           </a>
 
@@ -93,9 +92,7 @@ export function Nav() {
             >
               <Phone className="h-4 w-4" strokeWidth={1.5} />
             </a>
-            <a href="#contact" className={cn(btn({ size: "sm" }), "hidden sm:inline-flex")}>
-              Book Free Consultation
-            </a>
+            <a href="#contact" className={cn(btn({ size: "sm" }), "hidden sm:inline-flex")}><SiteText id="Nav.3" /></a>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -135,7 +132,7 @@ export function Nav() {
               className="fluted-dark absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-espresso px-7 pb-8 pt-6 text-on-dark"
             >
               <div className="flex items-center justify-between">
-                <img src={logoMonoFlat.url} alt="SN Design Studio" className="h-10 w-auto" />
+                <img src={asset("Nav.logoMonoFlat")} alt={c("Nav.4")} className="h-10 w-auto" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -163,7 +160,7 @@ export function Nav() {
               </nav>
               <div className="mt-auto grid gap-3 pt-10">
                 <a href={STUDIO.phoneHref} className={btn({ variant: "outlineLight", size: "lg" })}>
-                  <Phone className="h-4 w-4" strokeWidth={1.5} /> Call {STUDIO.phoneDisplay}
+                  <Phone className="h-4 w-4" strokeWidth={1.5} /><SiteText id="Nav.5" />{STUDIO.phoneDisplay}
                 </a>
                 <a
                   href={whatsappLink("Hello SN Design Studio, I'd like to discuss interiors for my home.")}
@@ -171,11 +168,9 @@ export function Nav() {
                   rel="noreferrer"
                   className={btn({ variant: "copper", size: "lg" })}
                 >
-                  <WhatsAppIcon /> Chat on WhatsApp
-                </a>
+                  <WhatsAppIcon /><SiteText id="Nav.6" /></a>
                 <p className="eyebrow mt-4 text-center text-[0.6rem] text-on-dark-muted">
-                  {STUDIO.rating}★ on Google · Science City, Ahmedabad
-                </p>
+                  {STUDIO.rating}<SiteText id="Nav.7" /></p>
               </div>
             </motion.aside>
           </motion.div>

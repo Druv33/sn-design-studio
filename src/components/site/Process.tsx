@@ -1,36 +1,14 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { Reveal, SectionHeading } from "./ui";
 
-const STEPS = [
-  {
-    title: "Discovery & Site Audit",
-    body: "Meet us at the Science City studio or on site. We measure, listen to how your family lives, and agree a brief and budget.",
-    meta: "Week 1",
-  },
-  {
-    title: "Space Planning & 3D Concepts",
-    body: "Furniture layouts and photorealistic 3D views of every room — revised until it feels exactly like yours.",
-    meta: "Week 2–3",
-  },
-  {
-    title: "Material Library & Transparent BOQ",
-    body: "Touch real laminates, veneers and stones. You approve a line-by-line BOQ — the number you sign is the number you pay.",
-    meta: "Week 3–4",
-  },
-  {
-    title: "Craftsmanship & Site Supervision",
-    body: "Factory-finish millwork and on-site work led by a dedicated supervisor, with scheduled progress updates.",
-    meta: "Execution",
-  },
-  {
-    title: "Styling, Quality Audit & Handover",
-    body: "Snag-list audit, deep cleaning, final styling — then the keys, on the date we promised, with post-handover support.",
-    meta: "Handover",
-  },
-];
+
 
 export function Process() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const STEPS = content.process;
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 25 });
@@ -39,13 +17,11 @@ export function Process() {
     <section id="process" className="bg-alabaster py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHeading
-          eyebrow="The 5-Step Turnkey Process"
+          eyebrow={c("Process.1")}
           title={
-            <>
-              Calm, <em className="text-copper-deep">accountable</em> and on schedule.
-            </>
+            <><SiteText id="Process.2" /><em className="text-copper-deep"><SiteText id="Process.3" /></em><SiteText id="Process.4" /></>
           }
-          intro="A clear path from first conversation to key handover — transparent BOQs, scheduled updates and one team responsible for all of it."
+          intro={c("Process.5")}
         />
 
         <ol ref={ref} className="relative mt-16 grid gap-0 lg:mt-24 lg:grid-cols-5 lg:gap-6">

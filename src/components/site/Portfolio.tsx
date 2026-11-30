@@ -1,9 +1,10 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CATEGORIES, PROJECTS, type Project } from "@/lib/projects";
-import { whatsappLink } from "@/lib/site";
+import { CATEGORIES, type Project } from "@/lib/projects";
+
 import { btn, EASE, SectionHeading, WhatsAppIcon } from "./ui";
 
 type Filter = (typeof CATEGORIES)[number];
@@ -16,13 +17,16 @@ const sizeClass: Record<Project["size"], string> = {
 };
 
 export function Portfolio() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const PROJECTS = content.projects;
   const [filter, setFilter] = useState<Filter>("All Projects");
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
 
   const list = useMemo(
     () => (filter === "All Projects" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
-    [filter],
+    [filter, PROJECTS],
   );
   const visible = filter === "All Projects" && !expanded ? list.slice(0, INITIAL_ALL) : list;
 
@@ -31,13 +35,11 @@ export function Portfolio() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col gap-10">
           <SectionHeading
-            eyebrow="Signature Portfolio"
+            eyebrow={c("Portfolio.1")}
             title={
-              <>
-                Real homes, <em className="text-copper-deep">really</em> lived in.
-              </>
+              <><SiteText id="Portfolio.2" /><em className="text-copper-deep"><SiteText id="Portfolio.3" /></em><SiteText id="Portfolio.4" /></>
             }
-            intro="Every photograph here is an SN Design Studio home in Ahmedabad — no renders, no stock. Tap any space to see its materials and story."
+            intro={c("Portfolio.5")}
           />
           <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="tablist">
             {CATEGORIES.map((c) => (
@@ -119,9 +121,7 @@ export function Portfolio() {
 
         {filter === "All Projects" && !expanded ? (
           <div className="mt-12 flex justify-center">
-            <button type="button" onClick={() => setExpanded(true)} className={btn({ variant: "outline" })}>
-              View all {PROJECTS.length} spaces
-            </button>
+            <button type="button" onClick={() => setExpanded(true)} className={btn({ variant: "outline" })}><SiteText id="Portfolio.6" />{PROJECTS.length}<SiteText id="Portfolio.7" /></button>
           </div>
         ) : null}
       </div>
@@ -140,6 +140,9 @@ function Lightbox({
   onClose: () => void;
   onNavigate: (i: number) => void;
 }) {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const PROJECTS = content.projects;
   const project = index === null ? undefined : PROJECTS[index];
   const go = useCallback(
     (dir: 1 | -1) => {
@@ -237,7 +240,7 @@ function Lightbox({
               <p className="mt-2 text-sm text-on-dark-muted">{project.material}</p>
               <p className="mt-6 text-[0.95rem] leading-[1.8] text-on-dark/80">{project.story}</p>
 
-              <p className="eyebrow mt-8 text-[0.6rem] text-on-dark-muted">Design highlights</p>
+              <p className="eyebrow mt-8 text-[0.6rem] text-on-dark-muted"><SiteText id="Portfolio.8" /></p>
               <ul className="mt-3 divide-y divide-hairline-light border-y border-hairline-light">
                 {project.highlights.map((h) => (
                   <li key={h} className="flex gap-3 py-3 text-[0.875rem] text-on-dark/85">
@@ -247,7 +250,7 @@ function Lightbox({
                 ))}
               </ul>
 
-              <p className="eyebrow mt-8 text-[0.6rem] text-on-dark-muted">Material palette</p>
+              <p className="eyebrow mt-8 text-[0.6rem] text-on-dark-muted"><SiteText id="Portfolio.9" /></p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.palette.map((m) => (
                   <span key={m} className="rounded-full border border-hairline-light px-3.5 py-1.5 text-[0.72rem] text-on-dark/85">
@@ -264,8 +267,7 @@ function Lightbox({
                 rel="noreferrer"
                 className={cn(btn({ size: "lg" }), "mt-10 w-full sm:w-auto")}
               >
-                <WhatsAppIcon /> Want a Similar Design? Chat on WhatsApp
-              </a>
+                <WhatsAppIcon /><SiteText id="Portfolio.10" /></a>
             </motion.div>
           </div>
         </motion.div>

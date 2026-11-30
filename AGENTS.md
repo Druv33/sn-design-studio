@@ -32,6 +32,8 @@ use the editor.
 ## Project rules
 
 - Single-page site: sections live in `src/components/site/*` and compose in `src/routes/index.tsx`; business facts (phone, address, hours, rating) live only in `src/lib/site.ts` so every section stays consistent.
-- Portfolio data lives in `src/lib/projects.ts`; photos are Lovable asset pointers under `src/assets/projects` — add new projects there, never stock images.
+- Runtime content comes from the versioned website document in Lovable Cloud; existing project modules are migration sources only, so admin saves change the public site without rebuilding.
 - Estimator pricing logic is pure in `src/lib/estimator.ts` with tests beside it; change rates there and update the tests.
-- All leads go to WhatsApp via `whatsappLink()`; there is no backend, so nothing is stored.
+- Leads still go to WhatsApp without storage; site content uses Cloud with public read-only policies and separate protected administrator roles.
+- Keep public section markup and classes unchanged when binding editable content; a shared content context preserves the existing presentation.
+- Upload photos to role-protected storage and resolve storage references on each public read; private buckets work when workspace rules block public buckets.

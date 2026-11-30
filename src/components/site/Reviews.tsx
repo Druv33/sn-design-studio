@@ -1,49 +1,37 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { ArrowUpRight, Quote } from "lucide-react";
-import kids from "@/assets/projects/kids-room-safari-wardrobe-study.jpg.asset.json";
-import { STUDIO } from "@/lib/site";
+
+
 import { btn, Eyebrow, Reveal, Stars } from "./ui";
 
 /** Verbatim Google reviews of SN Interior Studio. */
-const FEATURED = {
-  name: "Hardik Patel",
-  date: "October 2026",
-  text: "Superb work by SN Interior! They did the complete A-to-Z interior work for our home, including furniture, wallpaper, and flooring. Everything was executed with great finishing. My family is in love with the new design, especially the kids' room which looks fantastic. Thank you for making our sweet home so beautiful! Highly recommend!",
-};
 
-const REVIEWS = [
-  {
-    name: "Binny Mehta",
-    date: "April 2026",
-    text: "SN interior studio delivered a good design experience with attention to detail. The team understood our requirements and transformed the space into beautiful house. Satisfied with the outcome.",
-  },
-  { name: "Sangeeta", date: "April 2026", text: "Great work in interior designer intelligent team and person." },
-  { name: "Sunil Tarad", date: "February 2026", text: "Beautiful work and quality service." },
-  { name: "Subhag Singh Dechu", date: "March 2026", text: "Superb quality work." },
-  { name: "Monika Nathvani", date: "August 2025", text: "Excellent work." },
-  { name: "Bhupesh Siyag", date: "April 2026", text: "Great work." },
-];
+
+
 
 export function Reviews() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const FEATURED = content.testimonials.FEATURED;
+  const REVIEWS = content.testimonials.REVIEWS;
   return (
     <section id="reviews" className="bg-alabaster py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <Eyebrow>Client Stories</Eyebrow>
+            <Eyebrow><SiteText id="Reviews.1" /></Eyebrow>
             <p className="font-display mt-8 text-[7rem] leading-[0.8] text-espresso md:text-[9rem]">
               {STUDIO.rating}
             </p>
             <Stars className="mt-5 text-copper" />
-            <p className="mt-4 text-[0.95rem] leading-relaxed text-slate">
-              Average from {STUDIO.reviewCount} verified Google reviews of {STUDIO.googleName}.
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-slate"><SiteText id="Reviews.2" />{STUDIO.reviewCount}<SiteText id="Reviews.3" />{STUDIO.googleName}.
             </p>
             <a
               href={STUDIO.mapsUrl}
               target="_blank"
               rel="noreferrer"
               className={`${btn({ variant: "outline" })} mt-8`}
-            >
-              Read All {STUDIO.reviewCount} Reviews on Google <ArrowUpRight className="h-4 w-4" />
+            ><SiteText id="Reviews.4" />{STUDIO.reviewCount}<SiteText id="Reviews.5" /><ArrowUpRight className="h-4 w-4" />
             </a>
           </Reveal>
 
@@ -57,16 +45,15 @@ export function Reviews() {
                 <figcaption className="mt-8 flex items-center justify-between gap-4 border-t border-hairline-light pt-6">
                   <span>
                     <span className="block text-sm font-semibold">{FEATURED.name}</span>
-                    <span className="eyebrow mt-1 block text-[0.56rem] text-on-dark-muted">
-                      Full home · Google review · {FEATURED.date}
+                    <span className="eyebrow mt-1 block text-[0.56rem] text-on-dark-muted"><SiteText id="Reviews.6" />{FEATURED.date}
                     </span>
                   </span>
                   <Stars className="text-copper-light" />
                 </figcaption>
               </div>
               <img
-                src={kids.url}
-                alt="The kids' room praised in the review — safari-print arched wardrobe and study desk"
+                src={asset("Reviews.kids")}
+                alt={c("Reviews.7")}
                 loading="lazy"
                 className="h-72 w-full object-cover md:h-full"
               />
@@ -91,7 +78,7 @@ export function Reviews() {
                 </span>
                 <span>
                   <span className="block text-sm font-semibold text-espresso">{r.name}</span>
-                  <span className="eyebrow block text-[0.54rem] text-slate">Google · {r.date}</span>
+                  <span className="eyebrow block text-[0.54rem] text-slate"><SiteText id="Reviews.8" />{r.date}</span>
                 </span>
               </div>
             </Reveal>

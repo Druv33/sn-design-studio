@@ -1,86 +1,36 @@
+import { SiteText, useSiteContent } from "@/lib/site-content";
 import { ArrowUpRight } from "lucide-react";
-import breakfast from "@/assets/projects/breakfast-bar-fluted-oak.jpg.asset.json";
-import kitchen from "@/assets/projects/kitchen-beige-bronze-glass.jpg.asset.json";
+
+
 import { cn } from "@/lib/utils";
-import { whatsappLink } from "@/lib/site";
+
 import { ServiceIcons } from "./icons";
 import { Reveal, SectionHeading } from "./ui";
 
-const SERVICES: { icon: (typeof ServiceIcons)[keyof typeof ServiceIcons]; title: string; body: string; image?: string; className?: string; cta?: string }[] = [
-  {
-    icon: ServiceIcons.turnkey,
-    title: "Full Home Turnkey Interiors",
-    body: "One team from floor plan to final cushion — civil, carpentry, furniture, wallpaper, flooring, lighting and styling.",
-    image: breakfast.url,
-    className: "md:col-span-2 md:row-span-2",
-  },
-  {
-    icon: ServiceIcons.kitchen,
-    title: "Modular Kitchens & Crockery Units",
-    body: "Ergonomic L, U and parallel kitchens with BWP carcasses, soft-close hardware and profile lighting.",
-    image: kitchen.url,
-    className: "md:row-span-2",
-  },
-  {
-    icon: ServiceIcons.living,
-    title: "Luxury Living & Dining Spaces",
-    body: "TV walls, fluted panelling, partitions, ceilings and furniture composed as one calm room.",
-  },
-  {
-    icon: ServiceIcons.bedroom,
-    title: "Bespoke Bedrooms & Wardrobes",
-    body: "Upholstered headboards, mural walls, walk-ins and kids' rooms that grow with them.",
-  },
-  {
-    icon: ServiceIcons.mandir,
-    title: "Custom Mandir Units & Entrance Foyers",
-    body: "Backlit pooja units, carved entrance doors and foyer panelling that set the tone of the home.",
-  },
-  {
-    icon: ServiceIcons.planning,
-    title: "3D Visualisation & Space Planning",
-    body: "Furniture layouts and photorealistic 3D views, so you approve every corner before work begins.",
-    className: "md:col-span-3 lg:col-span-1",
-  },
-  {
-    icon: ServiceIcons.planning,
-    title: "Commercial Design",
-    body: "Create inspiring workspaces that enhance productivity and reflect your brand's identity.",
-    cta: "Get Quote",
-    className: "md:col-span-3 lg:col-span-2",
-  },
-  {
-    icon: ServiceIcons.turnkey,
-    title: "Turnkey Projects",
-    body: "End-to-end design and execution solutions for a seamless, hassle-free experience.",
-    cta: "Get Quote",
-    className: "md:col-span-3 lg:col-span-2",
-  },
-];
+
 
 export function Services() {
+  const content = useSiteContent();
+  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const SERVICES = content.services;
   return (
     <section id="services" className="fluted-dark relative bg-espresso py-24 text-on-dark md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             light
-            eyebrow="Bespoke Services"
+            eyebrow={c("Services.1")}
             title={
-              <>
-                Everything your home needs, <em className="text-copper-light">under one roof.</em>
+              <><SiteText id="Services.2" /><em className="text-copper-light"><SiteText id="Services.3" /></em>
               </>
             }
           />
-          <Reveal className="max-w-sm text-[0.95rem] leading-[1.8] text-on-dark-muted lg:pb-3">
-            Residential first — and the same rigour for offices, retail and restaurants across Ahmedabad and
-            Gandhinagar.
-          </Reveal>
+          <Reveal className="max-w-sm text-[0.95rem] leading-[1.8] text-on-dark-muted lg:pb-3"><SiteText id="Services.4" /></Reveal>
         </div>
 
         <div className="mt-14 grid auto-rows-[minmax(230px,auto)] gap-4 md:grid-cols-3 lg:grid-cols-4">
           {SERVICES.map((s, i) => {
-            const Icon = s.icon;
+            const Icon = ServiceIcons[s.icon];
             return (
               <Reveal
                 key={s.title}
@@ -94,7 +44,7 @@ export function Services() {
                   <>
                     <img
                       src={s.image}
-                      alt=""
+                      alt={`${s.title} — SN Interior Studio, Ahmedabad`}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover opacity-45 transition-all duration-[1400ms] group-hover:scale-105 group-hover:opacity-60"
                     />
