@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 
-- Single-page site: sections live in `src/components/site/*` and compose in `src/routes/index.tsx`; business facts (phone, address, hours, rating) live only in `src/lib/site.ts` so every section stays consistent.
+- Single-page site sections compose in `src/routes/index.tsx`; runtime business facts come from the shared content context so all sections stay consistent after admin edits, with `src/lib/site.ts` retained as the original reference.
 - Runtime content comes from the versioned website document in Lovable Cloud; existing project modules are migration sources only, so admin saves change the public site without rebuilding.
 - Estimator pricing logic is pure in `src/lib/estimator.ts` with tests beside it; change rates there and update the tests.
 - Leads still go to WhatsApp without storage; site content uses Cloud with public read-only policies and separate protected administrator roles.

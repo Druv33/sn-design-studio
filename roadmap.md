@@ -6,8 +6,8 @@
 - [x] Founder's name on the About section
 - [x] Estimator pricing test
 - [x] SEO head tags
-- [ ] Google verification, metadata and crawler files without visual changes
-- [ ] Seed all existing content and photos into live content storage
-- [ ] Login-only admin, role-protected editing and phone uploads
-- [ ] Verify real admin edits, public read-only access and design preservation
-- [ ] Publish initial live-content upgrade (future content saves need no republish)
+- [x] Google verification, metadata and crawler files without visual changes
+- [x] Seed all existing content and photos into live content storage
+- [x] Login-only admin, role-protected editing and phone uploads
+- [x] Verify real admin edits, public read-only access and design preservation
+- [ ] Publish initial live-content upgrade — waiting for publish authorization; future content saves need no republish

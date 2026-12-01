@@ -22,6 +22,18 @@ function newValue(value: unknown): unknown {
   return "";
 }
 
+function emptyTemplate(name: string): unknown {
+  if (name === "project") return {id: crypto.randomUUID(), title: "New item", category: "Living & Dining", material: "", image: "", alt: "", size: "regular", story: "", highlights: [], palette: []};
+  if (name === "service") return {icon: "planning", title: "New item", body: "", cta: "Get Quote"};
+  if (name === "REVIEWS") return {name: "", date: "", text: ""};
+  if (name === "promises") return {title: "New item", body: ""};
+  if (name === "step") return {title: "New item", body: "", meta: ""};
+  if (name === "link") return {id: "contact", label: "Contact"};
+  if (name === "facts") return {value: "", label: ""};
+  if (name === "hours") return {day: "", time: ""};
+  return "";
+}
+
 export function PhotoField({value, onChange, label}: {value: string; onChange: (v: string) => void; label: string}) {
   const [preview, setPreview] = useState(value);
   const [busy, setBusy] = useState(false);
@@ -78,7 +90,7 @@ export function ContentEditor({value, onChange, name = "", labels = {}}: {value:
         </div>
       </details>;
     })}
-    <Button type="button" variant="outline" onClick={() => onChange([...value,newValue(value[0] ?? "")])}><Plus />Add {labelFor(name)}</Button>
+    <Button type="button" variant="outline" onClick={() => onChange([...value,value.length ? newValue(value[0]) : emptyTemplate(name)])}><Plus />Add {labelFor(name)}</Button>
   </div>;
   if (value && typeof value === "object") return <div className="grid min-w-0 gap-5">{Object.entries(value).filter(([key]) => key !== "className" && key !== "id").map(([key,child]) => <ContentEditor key={key} value={child} name={key} labels={labels} onChange={v => onChange({...value,[key]:v})} />)}</div>;
   const label = labels[name] ?? labelFor(name);
