@@ -46,7 +46,7 @@ function Admin() {
   async function save(){if(!content)return;setBusy(true);try{
     const parsed=contentSchema.safeParse(content);
     if(!parsed.success){const issue=parsed.error.issues[0];throw new Error(`${issue?.path.join(" / ")}: ${issue?.message}`);}
-    const {data,error}=await supabase.from("site_content").update({content:JSON.parse(JSON.stringify(parsed.data)) as Json}).eq("id","website").eq("version",version).select("version").single();
+    const {data,error}=await supabase.from("site_content").update({content:JSON.parse(JSON.stringify(parsed.data)) as NonNullable<Json>}).eq("id","website").eq("version",version).select("version").single();
     if(error || !data)throw new Error("Save failed or another admin has changed the site. Your edits are kept here; reload before merging changes.");
     setVersion(data.version);setDirty(false);toast.success("Changes saved — refresh the live site to see them");
   }catch(error){toast.error(error instanceof Error?error.message:"Changes could not be saved");}finally{setBusy(false);}}
