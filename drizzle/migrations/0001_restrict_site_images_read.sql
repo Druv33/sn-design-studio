@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS website_images_read ON storage.objects;
+CREATE POLICY admin_images_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'site-images' AND (select public.has_role((select auth.uid()), 'admin')));

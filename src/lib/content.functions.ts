@@ -28,7 +28,8 @@ export const getSiteContent = createServerFn({method: "GET"}).handler(async (): 
   collect(content);
   const signed = new Map<string, string>();
   if (paths.size) {
-    const {data: images, error: imageError} = await client.storage.from("site-images").createSignedUrls([...paths], 3600);
+    const {supabaseAdmin} = await import("@/integrations/supabase/client.server");
+    const {data: images, error: imageError} = await supabaseAdmin.storage.from("site-images").createSignedUrls([...paths], 3600);
     if (imageError) throw new Error("Uploaded photos could not be loaded");
     for (const image of images ?? []) {
       if (image.path && image.signedUrl) {

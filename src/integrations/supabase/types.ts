@@ -16,19 +16,20 @@ export type Database = {
     Tables: {
       site_content: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           updated_at?: string
           version?: number
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           updated_at?: string
           version?: number
@@ -41,6 +42,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
