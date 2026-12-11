@@ -1,6 +1,6 @@
 import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, ExternalLink, Instagram, MapPin, Navigation, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -26,7 +26,7 @@ const empty: Form = { name: "", phone: "", property: "", location: "", brief: ""
 
 export function Contact() {
   const content = useSiteContent();
-  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
+  const { STUDIO, whatsappLink, text: c } = content;
   const [form, setForm] = useState<Form>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<Form | null>(null);
@@ -72,7 +72,13 @@ export function Contact() {
         <SectionHeading
           eyebrow={c("Contact.1")}
           title={
-            <><SiteText id="Contact.2" /><em className="text-copper-deep"><SiteText id="Contact.3" /></em><SiteText id="Contact.4" /></>
+            <>
+              <SiteText id="Contact.2" />
+              <em className="text-copper-deep">
+                <SiteText id="Contact.3" />
+              </em>
+              <SiteText id="Contact.4" />
+            </>
           }
           intro={c("Contact.5")}
         />
@@ -89,12 +95,27 @@ export function Contact() {
                   transition={{ duration: 0.6, ease: EASE }}
                   className="flex min-h-[420px] flex-col justify-center"
                 >
-                  <p className="eyebrow text-copper-deep"><SiteText id="Contact.6" /></p>
-                  <h3 className="display-md mt-4 text-espresso"><SiteText id="Contact.7" />{sent.name.split(" ")[0]}<SiteText id="Contact.8" /></h3>
-                  <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate"><SiteText id="Contact.9" /></p>
+                  <p className="eyebrow text-copper-deep">
+                    <SiteText id="Contact.6" />
+                  </p>
+                  <h3 className="display-md mt-4 text-espresso">
+                    <SiteText id="Contact.7" />
+                    {sent.name.split(" ")[0]}
+                    <SiteText id="Contact.8" />
+                  </h3>
+                  <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-slate">
+                    <SiteText id="Contact.9" />
+                  </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href={whatsappLink(waMessage)} target="_blank" rel="noreferrer" className={btn({ size: "lg" })}>
-                      <WhatsAppIcon /><SiteText id="Contact.10" /></a>
+                    <a
+                      href={whatsappLink(waMessage)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={btn({ size: "lg" })}
+                    >
+                      <WhatsAppIcon />
+                      <SiteText id="Contact.10" />
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
@@ -102,7 +123,9 @@ export function Contact() {
                         setForm(empty);
                       }}
                       className={btn({ variant: "outline", size: "lg" })}
-                    ><SiteText id="Contact.11" /></button>
+                    >
+                      <SiteText id="Contact.11" />
+                    </button>
                   </div>
                 </motion.div>
               ) : (
@@ -116,7 +139,12 @@ export function Contact() {
                   className="grid gap-6 sm:grid-cols-2"
                 >
                   <Field label={c("Contact.12")} error={errors.name}>
-                    <input value={form.name} onChange={set("name")} autoComplete="name" className={inputCls(!!errors.name)} />
+                    <input
+                      value={form.name}
+                      onChange={set("name")}
+                      autoComplete="name"
+                      className={inputCls(!!errors.name)}
+                    />
                   </Field>
                   <Field label={c("Contact.13")} error={errors.phone}>
                     <input
@@ -129,8 +157,14 @@ export function Contact() {
                     />
                   </Field>
                   <Field label={c("Contact.15")} error={errors.property}>
-                    <select value={form.property} onChange={set("property")} className={inputCls(!!errors.property)}>
-                      <option value=""><SiteText id="Contact.16" /></option>
+                    <select
+                      value={form.property}
+                      onChange={set("property")}
+                      className={inputCls(!!errors.property)}
+                    >
+                      <option value="">
+                        <SiteText id="Contact.16" />
+                      </option>
                       {PROPERTY_TYPES.map((p) => (
                         <option key={p}>{p}</option>
                       ))}
@@ -154,19 +188,31 @@ export function Contact() {
                     />
                   </Field>
                   <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[0.75rem] text-slate"><SiteText id="Contact.21" /></p>
-                    <button type="submit" className={btn({ size: "lg" })}><SiteText id="Contact.22" /></button>
+                    <p className="text-[0.75rem] text-slate">
+                      <SiteText id="Contact.21" />
+                    </p>
+                    <button type="submit" className={btn({ size: "lg" })}>
+                      <SiteText id="Contact.22" />
+                    </button>
                   </div>
                 </motion.form>
               )}
             </AnimatePresence>
           </Reveal>
 
-          <Reveal delay={0.1} className="flex flex-col overflow-hidden rounded-[0.5rem] bg-espresso text-on-dark">
+          <Reveal
+            delay={0.1}
+            className="flex flex-col overflow-hidden rounded-[0.5rem] bg-espresso text-on-dark"
+          >
             <div className="grid gap-7 p-6 md:p-10">
               <div>
-                <p className="font-display text-[1.6rem] leading-tight"><SiteText id="Contact.23" /></p>
-                <p className="eyebrow mt-1 text-[0.56rem] text-on-dark-muted"><SiteText id="Contact.24" />{STUDIO.googleName}</p>
+                <p className="font-display text-[1.6rem] leading-tight">
+                  <SiteText id="Contact.23" />
+                </p>
+                <p className="eyebrow mt-1 text-[0.56rem] text-on-dark-muted">
+                  <SiteText id="Contact.24" />
+                  {STUDIO.googleName}
+                </p>
               </div>
               <InfoRow icon={<MapPin className="h-4 w-4" strokeWidth={1.4} />}>
                 {STUDIO.addressLines.map((l) => (
@@ -176,7 +222,10 @@ export function Contact() {
                 ))}
               </InfoRow>
               <InfoRow icon={<Phone className="h-4 w-4" strokeWidth={1.4} />}>
-                <a href={STUDIO.phoneHref} className="text-lg transition-colors hover:text-copper-light">
+                <a
+                  href={STUDIO.phoneHref}
+                  className="text-lg transition-colors hover:text-copper-light"
+                >
                   {STUDIO.phoneDisplay}
                 </a>
               </InfoRow>
@@ -190,25 +239,63 @@ export function Contact() {
                   ))}
                 </dl>
               </InfoRow>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <a href={STUDIO.directionsUrl} target="_blank" rel="noreferrer" className={btn({ variant: "light" })}>
-                  <Navigation className="h-4 w-4" strokeWidth={1.5} /><SiteText id="Contact.25" /></a>
+
+              {/* Quick Action Buttons: Call now, Directions, Instagram, WhatsApp */}
+              <div className="flex flex-wrap gap-2.5">
+                <a href={STUDIO.phoneHref} className={btn({ variant: "light", size: "sm" })}>
+                  <Phone className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  Call now
+                </a>
                 <a
-                  href={whatsappLink("Hello SN Design Studio, I'd like to discuss my home interiors.")}
+                  href={STUDIO.directionsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={btn({ variant: "outlineLight" })}
+                  className={btn({ variant: "outlineLight", size: "sm" })}
                 >
-                  <WhatsAppIcon /><SiteText id="Contact.26" /></a>
+                  <Navigation className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <SiteText id="Contact.25" />
+                </a>
+                <a
+                  href={STUDIO.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btn({ variant: "outlineLight", size: "sm" })}
+                >
+                  <Instagram className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  Instagram
+                </a>
+                <a
+                  href={whatsappLink(
+                    "Hello SN Design Studio, I'd like to discuss my home interiors.",
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btn({ variant: "copper", size: "sm" })}
+                >
+                  <WhatsAppIcon />
+                  <SiteText id="Contact.26" />
+                </a>
               </div>
             </div>
-            <iframe
-              title={c("Contact.27")}
-              src={STUDIO.mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="min-h-[280px] w-full flex-1 border-0 grayscale-[35%] sepia-[15%]"
-            />
+
+            <div className="relative min-h-[280px] flex-1">
+              <iframe
+                title={c("Contact.27")}
+                src={STUDIO.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full min-h-[280px] w-full border-0 grayscale-[35%] sepia-[15%]"
+              />
+              <a
+                href={STUDIO.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-hairline bg-cream/95 px-3.5 py-2 text-[0.72rem] font-semibold text-espresso shadow-soft backdrop-blur-sm transition-colors hover:bg-copper hover:text-cream"
+              >
+                Open in Maps
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </div>

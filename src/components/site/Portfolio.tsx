@@ -1,4 +1,5 @@
 import { SiteText, useSiteContent } from "@/lib/site-content";
+import { CLIENT_GALLERY_PROJECTS } from "@/lib/client-media";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -8,7 +9,7 @@ import { CATEGORIES, type Project } from "@/lib/projects";
 import { btn, EASE, SectionHeading, WhatsAppIcon } from "./ui";
 
 type Filter = (typeof CATEGORIES)[number];
-const INITIAL_ALL = 10;
+const INITIAL_ALL = 12;
 
 const sizeClass: Record<Project["size"], string> = {
   tall: "row-span-2",
@@ -18,8 +19,13 @@ const sizeClass: Record<Project["size"], string> = {
 
 export function Portfolio() {
   const content = useSiteContent();
-  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
-  const PROJECTS = content.projects;
+  const { text: c } = content;
+  const PROJECTS = useMemo(() => {
+    const existingIds = new Set(content.projects.map((p) => p.id));
+    const fresh = CLIENT_GALLERY_PROJECTS.filter((p) => !existingIds.has(p.id));
+    return [...fresh, ...content.projects];
+  }, [content.projects]);
+
   const [filter, setFilter] = useState<Filter>("All Projects");
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
@@ -42,31 +48,31 @@ export function Portfolio() {
             intro={c("Portfolio.5")}
           />
           <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="tablist">
-            {CATEGORIES.map((c) => (
+            {CATEGORIES.map((cat) => (
               <button
-                key={c}
+                key={cat}
                 type="button"
                 role="tab"
-                aria-selected={filter === c}
+                aria-selected={filter === cat}
                 onClick={() => {
-                  setFilter(c);
+                  setFilter(cat);
                   setExpanded(false);
                 }}
                 className={cn(
                   "relative h-10 shrink-0 rounded-full border px-5 text-[0.75rem] font-medium tracking-[0.04em] transition-colors duration-500",
-                  filter === c
+                  filter === cat
                     ? "border-espresso text-cream"
                     : "border-hairline text-espresso/75 hover:border-copper hover:text-copper-deep",
                 )}
               >
-                {filter === c ? (
+                {filter === cat ? (
                   <motion.span
                     layoutId="filter-pill"
                     className="absolute inset-0 rounded-full bg-espresso"
                     transition={{ duration: 0.6, ease: EASE }}
                   />
                 ) : null}
-                <span className="relative">{c}</span>
+                <span className="relative">{cat}</span>
               </button>
             ))}
           </div>
@@ -126,30 +132,31 @@ export function Portfolio() {
         ) : null}
       </div>
 
-      <Lightbox index={active} onClose={() => setActive(null)} onNavigate={setActive} />
+      <Lightbox index={active} projects={PROJECTS} onClose={() => setActive(null)} onNavigate={setActive} />
     </section>
   );
 }
 
 function Lightbox({
   index,
+  projects,
   onClose,
   onNavigate,
 }: {
   index: number | null;
+  projects: Project[];
   onClose: () => void;
   onNavigate: (i: number) => void;
 }) {
   const content = useSiteContent();
-  const { STUDIO, NAV_LINKS, whatsappLink, text: c, asset } = content;
-  const PROJECTS = content.projects;
-  const project = index === null ? undefined : PROJECTS[index];
+  const { whatsappLink } = content;
+  const project = index === null ? undefined : projects[index];
   const go = useCallback(
     (dir: 1 | -1) => {
       if (index === null) return;
-      onNavigate((index + dir + PROJECTS.length) % PROJECTS.length);
+      onNavigate((index + dir + projects.length) % projects.length);
     },
-    [index, onNavigate],
+    [index, onNavigate, projects.length],
   );
 
   useEffect(() => {
@@ -183,7 +190,7 @@ function Lightbox({
         >
           <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 md:px-10">
             <p className="eyebrow text-[0.6rem] text-on-dark-muted">
-              {String((index ?? 0) + 1).padStart(2, "0")} / {PROJECTS.length}
+              {String((index ?? 0) + 1).padStart(2, "0")} / {projects.length}
             </p>
             <button
               type="button"

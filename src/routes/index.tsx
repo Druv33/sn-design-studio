@@ -2,12 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Contact } from "@/components/site/Contact";
 import { Estimator } from "@/components/site/Estimator";
 import { Footer, WhatsAppFab } from "@/components/site/Footer";
+import { HappyClients } from "@/components/site/HappyClients";
 import { Hero } from "@/components/site/Hero";
 import { Intro } from "@/components/site/Intro";
 import { Nav } from "@/components/site/Nav";
 import { Portfolio } from "@/components/site/Portfolio";
 import { Preloader } from "@/components/site/Preloader";
 import { Process } from "@/components/site/Process";
+import { ReelsShowcase } from "@/components/site/ReelsShowcase";
 import { Reviews } from "@/components/site/Reviews";
 import { Services } from "@/components/site/Services";
 import { Studio } from "@/components/site/Studio";
@@ -90,10 +92,12 @@ function Index() {
         <Hero />
         <Intro />
         <Portfolio />
+        <ReelsShowcase />
         <Estimator />
         <Services />
         <Process />
         <Studio />
+        <HappyClients />
         <Reviews />
         <Contact />
       </main>

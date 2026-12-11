@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const safeUrl = z.string().refine((value) => {
   if (/^\/__l5e\/assets-v1\/[a-zA-Z0-9-]+\/[a-zA-Z0-9._-]+$/.test(value)) return true;
+  if (/^\/media\/[a-zA-Z0-9_./-]+$/.test(value) && !value.includes("..")) return true;
   if (value.startsWith("storage://")) return /^storage:\/\/[a-zA-Z0-9_./-]+$/.test(value) && !value.includes("..");
   try { return new URL(value).protocol === "https:"; } catch { return false; }
 }, "Use an HTTPS image or link");
