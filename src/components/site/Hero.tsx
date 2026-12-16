@@ -73,7 +73,7 @@ export function Hero() {
           rel="noreferrer"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 1.1 }}
+          transition={{ duration: 0.38, ease: EASE, delay: 0.08 }}
           className="glass-dark mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-hairline-light px-3.5 py-1.5 text-[0.68rem] font-medium tracking-[0.06em] text-on-dark md:mb-7 md:px-4 md:py-2 md:text-[0.72rem]"
         >
           <Star className="h-3 w-3 fill-copper-light text-copper-light" />
@@ -90,7 +90,7 @@ export function Hero() {
                 className="block"
                 initial={{ y: "105%" }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: EASE, delay: 1.15 + i * 0.12 }}
+                transition={{ duration: 0.45, ease: EASE, delay: 0.12 + i * 0.05 }}
               >
                 {line}
               </motion.span>
@@ -104,7 +104,7 @@ export function Hero() {
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: "-100%", opacity: 0 }}
-                transition={{ duration: 0.8, ease: EASE }}
+                transition={{ duration: 0.4, ease: EASE }}
               >
                 {slide?.word}.
               </motion.em>
@@ -115,7 +115,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 1.6 }}
+          transition={{ duration: 0.42, ease: EASE, delay: 0.24 }}
           className="mt-5 flex flex-col gap-6 md:mt-7 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-md text-[0.9rem] leading-[1.6] text-on-dark/80 md:text-[0.95rem] md:leading-[1.75]"><SiteText id="Hero.4" /><span className="hidden md:inline"><SiteText id="Hero.5" /></span>.
@@ -176,7 +176,7 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.9 }}
+        transition={{ duration: 0.45, delay: 0.3 }}
         className="glass-dark absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t border-hairline-light"
       >
         <div className="animate-marquee flex w-max items-center py-3.5 md:py-4">
