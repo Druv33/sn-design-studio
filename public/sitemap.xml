@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sninteriorstudio.com/</loc></url>
+  <url>
+    <loc>https://sninteriorstudio.com/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
   <!-- Admin is intentionally excluded: it is a private, noindex management page. -->
 </urlset>

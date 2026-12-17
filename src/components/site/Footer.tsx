@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 
-import { Instagram } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import { EASE, WhatsAppIcon } from "./ui";
 
 export function Footer() {
@@ -47,14 +47,25 @@ export function Footer() {
           <a href={STUDIO.phoneHref} className="font-display mt-4 block text-[1.6rem] hover:text-copper-light">
             {STUDIO.phoneDisplay}
           </a>
-          <a
-            href={STUDIO.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 flex items-center gap-2 text-[0.85rem] text-on-dark/80 hover:text-copper-light"
-          >
-            <Instagram className="h-4 w-4" /> {STUDIO.instagramHandle}
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-4">
+            <a
+              href={STUDIO.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-[0.85rem] text-on-dark/80 hover:text-copper-light"
+            >
+              <Instagram className="h-4 w-4" /> {STUDIO.instagramHandle}
+            </a>
+            <a
+              href={STUDIO.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SN Interior Studio on LinkedIn"
+              className="flex items-center gap-2 text-[0.85rem] text-on-dark/80 hover:text-copper-light"
+            >
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+          </div>
           <a
             href={STUDIO.mapsUrl}
             target="_blank"

@@ -1,6 +1,6 @@
 import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, ExternalLink, Instagram, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, ExternalLink, Instagram, Linkedin, MapPin, Navigation, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -263,6 +263,16 @@ export function Contact() {
                 >
                   <Instagram className="h-3.5 w-3.5" strokeWidth={1.6} />
                   Instagram
+                </a>
+                <a
+                  href={STUDIO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SN Interior Studio on LinkedIn"
+                  className={btn({ variant: "outlineLight", size: "sm" })}
+                >
+                  <Linkedin className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  LinkedIn
                 </a>
                 <a
                   href={whatsappLink(

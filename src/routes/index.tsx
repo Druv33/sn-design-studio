@@ -26,11 +26,11 @@ const contentOptions = queryOptions({queryKey: ["website-content"], queryFn: () 
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "InteriorDesigner",
+  "@type": "HomeAndConstructionBusiness",
   name: "SN Interior Studio",
+  url: "https://sninteriorstudio.com/",
   alternateName: STUDIO.googleName,
-  telephone: "+91-8980462685",
-  foundingDate: String(STUDIO.since),
+  telephone: "+91 89804 62685",
   address: {
     "@type": "PostalAddress",
     streetAddress: "719, Isquare Corporate Park, Science City Road, Sola",
@@ -39,9 +39,16 @@ const jsonLd = {
     postalCode: "380060",
     addressCountry: "IN",
   },
-  areaServed: ["Ahmedabad", "Gandhinagar"],
+  areaServed: [
+    "Ahmedabad",
+    "Gandhinagar",
+    "Sola",
+    "Thaltej",
+    "Bodakdev",
+    "Bopal",
+    "Prahlad Nagar",
+  ],
   hasMap: STUDIO.mapsUrl,
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.7", reviewCount: "38" },
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "18:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Tuesday", opens: "10:30", closes: "18:30" },
@@ -73,10 +80,12 @@ export const Route = createFileRoute("/")({
       ...jsonLd,
       alternateName: loaderData?.content.studio.name ?? STUDIO.name,
       telephone: loaderData?.content.studio.phoneDisplay ?? STUDIO.phoneDisplay,
-      foundingDate: String(loaderData?.content.studio.since ?? STUDIO.since),
       address: {...jsonLd.address, streetAddress: loaderData?.content.studio.addressOneLine ?? STUDIO.addressOneLine},
       hasMap: loaderData?.content.studio.mapsUrl ?? STUDIO.mapsUrl,
-      sameAs: [loaderData?.content.studio.instagramUrl ?? STUDIO.instagramUrl],
+      sameAs: [
+        loaderData?.content.studio.instagramUrl ?? STUDIO.instagramUrl,
+        STUDIO.linkedinUrl,
+      ],
     }) }],
   }),
   component: Index,

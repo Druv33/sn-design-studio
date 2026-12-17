@@ -10,7 +10,8 @@ export const STUDIO = {
   addressOneLine: "719, Isquare Corporate Park, Science City Road, Sola, Ahmedabad, Gujarat 380060",
   instagramUrl: "https://www.instagram.com/sn_interior_studio",
   instagramHandle: "@sn_interior_studio",
-  rating: 4.7,
+  linkedinUrl: "https://www.linkedin.com/in/sn-interior-studio-b80289432",
+  rating: 4.8,
   reviewCount: "38+",
   mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJZSoOkqyDXjkRJ8yNXkShmG4",
   directionsUrl:
