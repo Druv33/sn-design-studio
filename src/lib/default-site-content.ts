@@ -4,9 +4,8 @@ import { ORIGINAL_PORTFOLIO_PROJECTS } from "./original-portfolio";
 import { NAV_LINKS, STUDIO } from "./site";
 
 /**
- * Self-contained fallback content used automatically whenever Supabase / Lovable Cloud
- * is unavailable or unconfigured (e.g. on Cloudflare Workers, Vercel, or local dev).
- * Every image path points to /media/... inside public/ so zero external CDN dependencies exist.
+ * Self-contained site content matching the exact original SN Design Studio website.
+ * Every image path points to /media/... inside public/ so zero external CDN or Supabase dependencies exist.
  */
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   copy: {
@@ -24,8 +23,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Intro.4": " — quiet arches, honest timber, fluted light and craftsmanship you notice every day.",
     "Intro.5":
       "From our studio at Isquare Corporate Park, Science City, we plan, design and personally execute complete residences across Ahmedabad and Gandhinagar — furniture, wallpaper, flooring, lighting and styling, under one accountable team.",
-    "Intro.6": "Bookmatched marble TV lounge and fluted foyer console in Ahmedabad",
-    "Intro.7": "Grand arched wooden pooja mandir with backlit sanctum",
+    "Intro.6": "Fluted architectural passage and warm timber foyer crafted by SN Design Studio in Ahmedabad",
+    "Intro.7": "Custom arched wooden pooja mandir with backlit carved jaali sanctum",
     "Intro.8": "Arch · Flute · Light",
     "Portfolio.1": "Signature Portfolio",
     "Portfolio.2": "Real homes, ",
@@ -75,7 +74,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Process.4": " and on schedule.",
     "Process.5":
       "A clear path from first conversation to key handover — transparent BOQs, scheduled site supervision and zero last-minute surprises.",
-    "Studio.1": "SN Interior Studio team in a completed Ahmedabad residence",
+    "Studio.1": "Bhupesh Siyag — Founder & Principal Designer at SN Interior Studio, Ahmedabad",
     "Studio.2": "SN Design Studio",
     "Studio.3": "Ahmedabad · Since ",
     "Studio.4": "Meet the Founder",
@@ -96,7 +95,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Reviews.4": "Read All ",
     "Reviews.5": " Reviews on Google",
     "Reviews.6": "Full home · Google review · ",
-    "Reviews.7": "Completed contemporary master bedroom with cane headboard and warm halo sconces",
+    "Reviews.7": "Custom kids' bedroom designed and delivered by SN Interior Studio in Ahmedabad",
     "Reviews.8": "Google · ",
     "Contact.1": "Book a Free Consultation",
     "Contact.2": "Let’s begin with ",
@@ -180,19 +179,19 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     headings: ["Timeless spaces,", "crafted for your"],
     slides: [
       {
-        src: "/media/portfolio/timber-fluted-ivory-living.webp",
+        src: "/media/portfolio/orig-halo-light-living.webp",
         word: "Living Room",
-        alt: "Warm fluted ivory and teak living room designed by SN Interior Studio in Ahmedabad",
+        alt: "Sculptural black ring chandelier and fluted timber living room designed by SN Interior Studio in Ahmedabad",
       },
       {
         src: "/media/portfolio/orig-sage-l-shape-kitchen.webp",
         word: "Modular Kitchen",
-        alt: "Open modular kitchen with emerald velvet breakfast bar stools by SN Interior Studio",
+        alt: "Open modular kitchen with ergonomic storage and warm lighting by SN Interior Studio",
       },
       {
         src: "/media/portfolio/orig-palm-arch-master-bedroom.webp",
         word: "Master Suite",
-        alt: "Contemporary master bedroom with cane headboard and halo wall sconces in Ahmedabad",
+        alt: "Contemporary master bedroom with botanical mural arch and upholstered headboard in Ahmedabad",
       },
       {
         src: "/media/portfolio/grand-arch-jaali-mandir.webp",
@@ -204,101 +203,143 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   services: [
     {
       icon: "turnkey",
-      title: "Full-Home Turnkey Interiors",
-      body: "Complete A-to-Z execution for 2BHK, 3BHK, 4BHK apartments and bungalows — one team, one schedule, one transparent BOQ.",
-      image: "/media/portfolio/timber-fluted-ivory-living.webp",
+      title: "Full Home Turnkey Interiors",
+      body: "One team from floor plan to final cushion — civil, carpentry, furniture, wallpaper, flooring, lighting and styling.",
+      image: "/media/portfolio/orig-breakfast-counter-kitchen.webp",
       className: "md:col-span-2 lg:col-span-2 lg:row-span-2",
-      cta: "Get Turnkey Quote",
+      cta: "Enquire",
     },
     {
       icon: "kitchen",
-      title: "Modular Kitchens & Crockery",
-      body: "Ergonomic acrylic, PU and fluted-glass kitchens engineered with soft-close branded hardware and easy-clean counters.",
-      image: "/media/portfolio/orig-sage-l-shape-kitchen.webp",
+      title: "Modular Kitchens & Crockery Units",
+      body: "Ergonomic L, U and parallel kitchens with BWP carcasses, soft-close hardware and profile lighting.",
+      image: "/media/portfolio/orig-glass-top-cabinet-kitchen.webp",
       className: "lg:col-span-2",
+      cta: "Enquire",
+    },
+    {
+      icon: "living",
+      title: "Luxury Living & Dining Spaces",
+      body: "TV walls, fluted panelling, partitions, ceilings and furniture composed as one calm room.",
+      image: "/media/portfolio/orig-halo-light-living.webp",
     },
     {
       icon: "bedroom",
-      title: "Master & Kids' Suites",
-      body: "Custom wardrobes, upholstered headboards, study corners and calm layered lighting built around daily comfort.",
+      title: "Bespoke Bedrooms & Wardrobes",
+      body: "Upholstered headboards, mural walls, walk-ins and kids' rooms that grow with them.",
       image: "/media/portfolio/orig-palm-arch-master-bedroom.webp",
     },
     {
       icon: "mandir",
-      title: "Mandir & Entrance Foyers",
-      body: "Vastu-aligned arched pooja units, carved jaali screens and welcoming statement foyers crafted in solid timber and brass.",
+      title: "Custom Mandir Units & Entrance Foyers",
+      body: "Backlit pooja units, carved entrance doors and foyer panelling that set the tone of the home.",
       image: "/media/portfolio/orig-radha-krishna-jaali-mandir.webp",
+    },
+    {
+      icon: "planning",
+      title: "3D Visualisation & Space Planning",
+      body: "Furniture layouts and photorealistic 3D views, so you approve every corner before work begins.",
+      image: "/media/portfolio/orig-timber-panel-living.webp",
+    },
+    {
+      icon: "planning",
+      title: "Commercial Design",
+      body: "Create inspiring workspaces that enhance productivity and reflect your brand's identity.",
+      image: "/media/portfolio/orig-azad-group-reception.webp",
+      cta: "Get Quote",
+    },
+    {
+      icon: "turnkey",
+      title: "Turnkey Projects",
+      body: "End-to-end design and execution solutions for a seamless, hassle-free experience.",
+      image: "/media/portfolio/orig-conference-room-marble.webp",
+      cta: "Get Quote",
     },
   ],
   about: {
     promises: [
       {
-        title: "Single-Point Accountability",
-        body: "Designers, carpenters, electricians and site supervisors managed by one dedicated studio team.",
+        title: "Zero Hidden Costs",
+        body: "Detailed, itemised BOQs before work begins.",
       },
       {
-        title: "Transparent Itemised BOQ",
-        body: "Clear material brands, ply grades and finish specs agreed upfront — no hidden escalations.",
+        title: "Dedicated Site Supervision",
+        body: "One accountable lead on site, every day.",
       },
       {
-        title: "3D Before We Build",
-        body: "See photorealistic views and real material samples under site light before carpentry begins.",
+        title: "Factory-Finish Millwork",
+        body: "Precision-cut joinery with branded hardware.",
       },
       {
-        title: "On-Time Move-In",
-        body: "Structured weekly site milestones so your housewarming stays on schedule.",
+        title: "Post-Handover Support",
+        body: "We stay reachable long after the keys.",
       },
     ],
   },
   testimonials: {
     FEATURED: {
-      name: "Parekh Family",
-      date: "Ahmedabad",
-      text: "From the very first 3D design presentation to the final handover, SN Interior Studio handled every detail with patience and genuine craftsmanship. Our home feels warm, practical and finished beyond what we imagined.",
+      name: "Hardik Patel",
+      date: "October 2026",
+      text: "Superb work by SN Interior! They did the complete A-to-Z interior work for our home, including furniture, wallpaper, and flooring. Everything was executed with great finishing. My family is in love with the new design, especially the kids' room which looks fantastic. Thank you for making our sweet home so beautiful! Highly recommend!",
     },
     REVIEWS: [
       {
-        name: "Mehta Residence",
-        date: "Science City",
-        text: "Super smooth turnkey experience. They listened carefully to our family's daily needs and delivered our kitchen, wardrobes and foyer right on time.",
+        name: "Binny Mehta",
+        date: "April 2026",
+        text: "SN interior studio delivered a good design experience with attention to detail. The team understood our requirements and transformed the space into beautiful house. Satisfied with the outcome.",
       },
       {
-        name: "Patel Family",
-        date: "Bopal",
-        text: "Clean finishing, honest material guidance and zero follow-up headache. Every visitor asks who designed our living room and mandir.",
+        name: "Sangeeta",
+        date: "April 2026",
+        text: "Great work in interior designer intelligent team and person.",
       },
       {
-        name: "Shah Residence",
-        date: "Thaltej",
-        text: "Minimalistic yet warm — Bhupesh and the team balanced aesthetics with storage brilliantly across all three bedrooms.",
+        name: "Sunil Tarad",
+        date: "February 2026",
+        text: "Beautiful work and quality service.",
+      },
+      {
+        name: "Subhag Singh Dechu",
+        date: "March 2026",
+        text: "Superb quality work.",
+      },
+      {
+        name: "Monika Nathvani",
+        date: "August 2025",
+        text: "Excellent work.",
+      },
+      {
+        name: "Bhupesh Siyag",
+        date: "April 2026",
+        text: "Great work.",
       },
     ],
   },
   process: [
     {
-      title: "Discovery & Site Visit",
-      body: "We meet at your home or our Science City studio to understand your lifestyle, floorplan, Vastu preferences and target budget.",
+      title: "Discovery & Site Audit",
+      body: "Meet us at the Science City studio or on site. We measure, listen to how your family lives, and agree a brief and budget.",
       meta: "Week 1",
     },
     {
-      title: "2D Layouts & 3D Visuals",
-      body: "Furniture zoning, electrical/ceiling drawings and photorealistic 3D views of every room so you can refine details early.",
-      meta: "Weeks 2–3",
+      title: "Space Planning & 3D Concepts",
+      body: "Furniture layouts and photorealistic 3D views of every room — revised until it feels exactly like yours.",
+      meta: "Week 2–3",
     },
     {
-      title: "Material & Finish Curation",
-      body: "Hands-on selection of laminates, veneers, marbles, fabrics and hardware with a locked, itemised BOQ.",
-      meta: "Week 4",
+      title: "Material Library & Transparent BOQ",
+      body: "Touch real laminates, veneers and stones. You approve a line-by-line BOQ — the number you sign is the number you pay.",
+      meta: "Week 3–4",
     },
     {
-      title: "Supervised Turnkey Execution",
-      body: "Civil, false ceiling, electrical, modular carpentry and painting executed by our vetted teams with weekly progress updates.",
-      meta: "Weeks 5–10",
+      title: "Craftsmanship & Site Supervision",
+      body: "Factory-finish millwork and on-site work led by a dedicated supervisor, with scheduled progress updates.",
+      meta: "Execution",
     },
     {
-      title: "Styling & Key Handover",
-      body: "Deep cleaning, soft furnishings, lighting checks and snag-free handover ready for your housewarming.",
-      meta: "Handover Day",
+      title: "Styling, Quality Audit & Handover",
+      body: "Snag-list audit, deep cleaning, final styling — then the keys, on the date we promised, with post-handover support.",
+      meta: "Handover",
     },
   ],
   intro: {
