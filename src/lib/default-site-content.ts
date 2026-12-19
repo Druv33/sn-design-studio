@@ -149,8 +149,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Preloader.logoFull": "/media/brand/logo-full.webp",
     "Studio.founder": "/media/brand/founder-portrait.webp",
     "Studio.logoMono": "/media/brand/logo-mono.webp",
-    "Intro.passage": "/media/portfolio/orig-fluted-vanity-passage.webp",
-    "Intro.pooja": "/media/portfolio/orig-radha-krishna-jaali-mandir.webp",
+    "Intro.passage": "/media/portfolio/passage-sculpted-fluted-columns.webp",
+    "Intro.pooja": "/media/portfolio/pooja-unit-fluted-glass.webp",
     "Reviews.kids": "/media/portfolio/orig-playhouse-kids-room.webp",
   },
   studio: {
@@ -179,7 +179,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     headings: ["Timeless spaces,", "crafted for your"],
     slides: [
       {
-        src: "/media/portfolio/orig-halo-light-living.webp",
+        src: "/media/portfolio/living-wavy-ring-chandelier.webp",
         word: "Living Room",
         alt: "Sculptural black ring chandelier and fluted timber living room designed by SN Interior Studio in Ahmedabad",
       },
