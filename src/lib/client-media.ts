@@ -195,7 +195,7 @@ export const CLIENT_GALLERY_PROJECTS: Project[] = [
     material: "Grey Marble Wall Panels, Teak Cladding & Slate Velvet",
     image: "/media/portfolio/slate-marble-teak-bedroom.webp",
     alt: "Bedroom with vertical grey marble panels framed in oak, fluted teak wardrobe cladding and slate-blue channel-tufted headboard",
-    size: "wide",
+    size: "tall",
     story:
       "Vertical grey marble panels framed in warm timber create quiet hotel-like drama behind a slate-blue channel-tufted bed and smoked glass pendant bedside lamp.",
     highlights: [

@@ -129,20 +129,15 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    try {
-      const {data: {subscription}} = supabase.auth.onAuthStateChange((event) => {
-        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-        // Defer any token-reading work until Auth releases its callback lock.
-        window.setTimeout(() => {
-          router.invalidate();
-          if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-        }, 0);
-      });
-      return () => subscription.unsubscribe();
-    } catch {
-      // Supabase env vars absent (e.g. standalone Cloudflare/Vercel hosting) — skip auth listener.
-      return undefined;
-    }
+    const {data: {subscription}} = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      // Defer any token-reading work until Auth releases its callback lock.
+      window.setTimeout(() => {
+        router.invalidate();
+        if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      }, 0);
+    });
+    return () => subscription.unsubscribe();
   }, [router, queryClient]);
 
   return (
