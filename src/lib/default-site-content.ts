@@ -1,5 +1,6 @@
 import type { SiteContent } from "./content-schema";
 import { CLIENT_GALLERY_PROJECTS } from "./client-media";
+import { ORIGINAL_PORTFOLIO_PROJECTS } from "./original-portfolio";
 import { NAV_LINKS, STUDIO } from "./site";
 
 /**
@@ -143,15 +144,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Nav.7": "★ on Google · Science City, Ahmedabad",
   },
   assets: {
-    "Nav.logoMono": "/media/brand/sn-logo-mono.svg",
-    "Nav.logoMonoFlat": "/media/brand/sn-logo-mono.svg",
-    "Footer.logoFull": "/media/brand/sn-logo-full.svg",
-    "Preloader.logoFull": "/media/brand/sn-logo-full.svg",
-    "Studio.founder": "/media/handovers/family-timber-living.webp",
-    "Studio.logoMono": "/media/brand/sn-logo-mono.svg",
-    "Intro.passage": "/media/portfolio/marble-tv-foyer-unit.webp",
-    "Intro.pooja": "/media/portfolio/grand-arch-jaali-mandir.webp",
-    "Reviews.kids": "/media/portfolio/cane-headboard-halo-bedroom.webp",
+    "Nav.logoMono": "/media/brand/logo-mono.webp",
+    "Nav.logoMonoFlat": "/media/brand/logo-mono.webp",
+    "Footer.logoFull": "/media/brand/logo-full.webp",
+    "Preloader.logoFull": "/media/brand/logo-full.webp",
+    "Studio.founder": "/media/brand/founder-portrait.webp",
+    "Studio.logoMono": "/media/brand/logo-mono.webp",
+    "Intro.passage": "/media/portfolio/orig-fluted-vanity-passage.webp",
+    "Intro.pooja": "/media/portfolio/orig-radha-krishna-jaali-mandir.webp",
+    "Reviews.kids": "/media/portfolio/orig-playhouse-kids-room.webp",
   },
   studio: {
     name: STUDIO.name,
@@ -174,7 +175,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     hours: STUDIO.hours.map((h) => ({ ...h })),
     serviceAreas: [...STUDIO.serviceAreas],
   },
-  projects: CLIENT_GALLERY_PROJECTS,
+  projects: [...CLIENT_GALLERY_PROJECTS, ...ORIGINAL_PORTFOLIO_PROJECTS],
   hero: {
     headings: ["Timeless spaces,", "crafted for your"],
     slides: [
@@ -184,12 +185,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         alt: "Warm fluted ivory and teak living room designed by SN Interior Studio in Ahmedabad",
       },
       {
-        src: "/media/portfolio/emerald-stools-open-kitchen.webp",
+        src: "/media/portfolio/orig-sage-l-shape-kitchen.webp",
         word: "Modular Kitchen",
         alt: "Open modular kitchen with emerald velvet breakfast bar stools by SN Interior Studio",
       },
       {
-        src: "/media/portfolio/cane-headboard-halo-bedroom.webp",
+        src: "/media/portfolio/orig-palm-arch-master-bedroom.webp",
         word: "Master Suite",
         alt: "Contemporary master bedroom with cane headboard and halo wall sconces in Ahmedabad",
       },
@@ -213,20 +214,20 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       icon: "kitchen",
       title: "Modular Kitchens & Crockery",
       body: "Ergonomic acrylic, PU and fluted-glass kitchens engineered with soft-close branded hardware and easy-clean counters.",
-      image: "/media/portfolio/emerald-stools-open-kitchen.webp",
+      image: "/media/portfolio/orig-sage-l-shape-kitchen.webp",
       className: "lg:col-span-2",
     },
     {
       icon: "bedroom",
       title: "Master & Kids' Suites",
       body: "Custom wardrobes, upholstered headboards, study corners and calm layered lighting built around daily comfort.",
-      image: "/media/portfolio/cane-headboard-halo-bedroom.webp",
+      image: "/media/portfolio/orig-palm-arch-master-bedroom.webp",
     },
     {
       icon: "mandir",
       title: "Mandir & Entrance Foyers",
       body: "Vastu-aligned arched pooja units, carved jaali screens and welcoming statement foyers crafted in solid timber and brass.",
-      image: "/media/portfolio/grand-arch-jaali-mandir.webp",
+      image: "/media/portfolio/orig-radha-krishna-jaali-mandir.webp",
     },
   ],
   about: {
