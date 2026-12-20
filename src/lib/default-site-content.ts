@@ -132,7 +132,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "Footer.4": "Studio",
     "Footer.5": " reviews on Google",
     "Footer.6": "© 2026 SN Design Studio (SN Interior Studio). All rights reserved.",
-    "Footer.7": "Interior Designer in Science City, Sola, Bopal, Thaltej & Ahmedabad",
+    "Footer.7": "Luxury Home Interior Designer in Ahmedabad · Interior Designer in Science City & Interior Designer in Gandhinagar",
     "Footer.8": "Chat with us",
     "Nav.1": "SN Design Studio",
     "Nav.2": "Interiors · Ahmedabad",

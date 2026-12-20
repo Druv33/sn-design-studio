@@ -18,9 +18,9 @@ import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getSiteContent } from "@/lib/content.functions";
 import { SiteContentProvider } from "@/lib/site-content";
 
-const TITLE = "SN Interior Studio — Luxury Residential & Commercial Interiors, Ahmedabad";
+const TITLE = "SN Interior Studio — Luxury Home Interior Designer in Ahmedabad & Gandhinagar";
 const DESCRIPTION =
-  "SN Interior Studio creates luxury residential and commercial interiors in Science City, Ahmedabad. Turnkey homes, modular kitchens and bespoke offices. Book a free consultation.";
+  "SN Interior Studio is a trusted Interior Designer in Ahmedabad, Interior Designer in Science City & Interior Designer in Gandhinagar. Luxury Home Interior Designer in Ahmedabad for turnkey homes, modular kitchens and bespoke spaces. Book a free consultation.";
 
 const contentOptions = queryOptions({queryKey: ["website-content"], queryFn: () => getSiteContent(), staleTime: 0});
 
@@ -31,6 +31,9 @@ const jsonLd = {
   url: "https://sninteriorstudio.com/",
   alternateName: STUDIO.googleName,
   telephone: "+91 89804 62685",
+  email: "sninteriorstudio196@gmail.com",
+  description: DESCRIPTION,
+  knowsAbout: ["Interior Designer in Ahmedabad", "Interior Designer in Gandhinagar", "Interior Designer in Science City", "Luxury Home Interior Designer in Ahmedabad", "Turnkey Home Interiors", "Modular Kitchens"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "719, Isquare Corporate Park, Science City Road, Sola",
@@ -41,6 +44,7 @@ const jsonLd = {
   },
   areaServed: [
     "Ahmedabad",
+    "Science City",
     "Gandhinagar",
     "Sola",
     "Thaltej",
@@ -62,6 +66,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
+      { name: "keywords", content: "Interior Designer in Ahmedabad, Interior Designer in Gandhinagar, Interior Designer in Science City, Luxury Home Interior Designer in Ahmedabad, Turnkey Interior Designer Ahmedabad, SN Interior Studio, SN Design Studio" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },

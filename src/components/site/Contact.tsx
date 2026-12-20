@@ -1,6 +1,7 @@
 import { SiteText, useSiteContent } from "@/lib/site-content";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, ExternalLink, Instagram, Linkedin, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, ExternalLink, Instagram, Linkedin, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { STUDIO as STATIC_STUDIO } from "@/lib/site";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -227,6 +228,14 @@ export function Contact() {
                   className="text-lg transition-colors hover:text-copper-light"
                 >
                   {STUDIO.phoneDisplay}
+                </a>
+              </InfoRow>
+              <InfoRow icon={<Mail className="h-4 w-4" strokeWidth={1.4} />}>
+                <a
+                  href={STATIC_STUDIO.emailHref}
+                  className="break-all transition-colors hover:text-copper-light"
+                >
+                  {STATIC_STUDIO.email}
                 </a>
               </InfoRow>
               <InfoRow icon={<Clock className="h-4 w-4" strokeWidth={1.4} />}>

@@ -6,6 +6,8 @@ export const STUDIO = {
   phoneDisplay: "+91 89804 62685",
   phoneHref: "tel:+918980462685",
   whatsappNumber: "918980462685",
+  email: "sninteriorstudio196@gmail.com",
+  emailHref: "mailto:sninteriorstudio196@gmail.com",
   addressLines: ["719, Isquare Corporate Park", "Science City Road, Sola", "Ahmedabad, Gujarat 380060"],
   addressOneLine: "719, Isquare Corporate Park, Science City Road, Sola, Ahmedabad, Gujarat 380060",
   instagramUrl: "https://www.instagram.com/sn_interior_studio",
