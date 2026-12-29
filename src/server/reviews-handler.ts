@@ -118,6 +118,65 @@ async function verifyAdminSession(request: Request, secret: string | undefined):
   return timingSafeEqual(sig, expectedSig);
 }
 
+
+async function resolveWorkerEnv(rawEnv: unknown, request: Request): Promise<WorkerEnv> {
+  const candidates: Array<Partial<WorkerEnv> | undefined> = [];
+
+  if (rawEnv && typeof rawEnv === "object") {
+    candidates.push(rawEnv as Partial<WorkerEnv>);
+  }
+
+  // Nitro v3 / TanStack Start on Cloudflare Workers exposes bindings via `cloudflare:workers`
+  try {
+    const cfModId = "cloudflare:workers";
+    const cfWorkers = (await import(/* @vite-ignore */ cfModId)) as { env?: Partial<WorkerEnv> };
+    if (cfWorkers?.env && typeof cfWorkers.env === "object") {
+      candidates.push(cfWorkers.env);
+    }
+  } catch {
+    // Not running inside Cloudflare workerd module context
+  }
+
+  // Nitro / h3 request runtime context fallback
+  const reqAny = request as unknown as {
+    runtime?: { cloudflare?: { env?: Partial<WorkerEnv> } };
+    context?: { cloudflare?: { env?: Partial<WorkerEnv> } };
+    cf?: { env?: Partial<WorkerEnv> };
+  };
+  if (reqAny?.runtime?.cloudflare?.env) candidates.push(reqAny.runtime.cloudflare.env);
+  if (reqAny?.context?.cloudflare?.env) candidates.push(reqAny.context.cloudflare.env);
+  if (reqAny?.cf?.env) candidates.push(reqAny.cf.env);
+
+  // globalThis fallbacks (Nitro unenv / Cloudflare polyfills)
+  const g = globalThis as unknown as {
+    __env__?: Partial<WorkerEnv>;
+    env?: Partial<WorkerEnv>;
+    __cf_env__?: Partial<WorkerEnv>;
+    DB?: D1Database;
+    process?: { env?: Partial<WorkerEnv> };
+  };
+  if (g.__env__) candidates.push(g.__env__);
+  if (g.__cf_env__) candidates.push(g.__cf_env__);
+  if (g.env) candidates.push(g.env);
+  if (g.process?.env) candidates.push(g.process.env);
+  if (g.DB) candidates.push({ DB: g.DB });
+
+  let db: D1Database | undefined;
+  let adminPassword: string | undefined;
+
+  for (const c of candidates) {
+    if (!c) continue;
+    if (!db && c.DB && typeof c.DB.prepare === "function") {
+      db = c.DB;
+    }
+    if (!adminPassword && typeof c.ADMIN_PASSWORD === "string" && c.ADMIN_PASSWORD.trim()) {
+      adminPassword = c.ADMIN_PASSWORD.trim();
+    }
+  }
+
+  return { DB: db, ADMIN_PASSWORD: adminPassword };
+}
+
 export async function handleReviewsApi(request: Request, rawEnv: unknown): Promise<Response | null> {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -125,7 +184,7 @@ export async function handleReviewsApi(request: Request, rawEnv: unknown): Promi
     return null;
   }
 
-  const env = (rawEnv ?? {}) as WorkerEnv;
+  const env = await resolveWorkerEnv(rawEnv, request);
   const db = env.DB;
   const adminPassword = env.ADMIN_PASSWORD?.trim();
   const isSecure = url.protocol === "https:";

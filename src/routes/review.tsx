@@ -140,7 +140,7 @@ function ReviewSubmissionPage() {
               {/* Interactive 1–5 Star Rating */}
               <div>
                 <span className="eyebrow block text-[0.58rem] text-slate">Your Rating *</span>
-                <div className="mt-2.5 flex items-center gap-2">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-2">
                   {[1, 2, 3, 4, 5].map((value) => {
                     const filled = value <= activeStars;
                     return (
@@ -162,7 +162,7 @@ function ReviewSubmissionPage() {
                       </button>
                     );
                   })}
-                  <span className="ml-2 text-[0.82rem] font-medium text-espresso/80">
+                  <span className="w-full text-[0.82rem] font-medium text-espresso/80 sm:ml-2 sm:w-auto">
                     {RATING_LABELS[activeStars]}
                   </span>
                 </div>
