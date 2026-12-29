@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { handleReviewsApi } from "./server/reviews-handler";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -55,6 +56,11 @@ export default {
         const target = new URL("/", url.origin);
         return Response.redirect(target.toString(), 301);
       }
+
+      // Handle Cloudflare D1 moderated client review API endpoints
+      const apiResponse = await handleReviewsApi(request, env);
+      if (apiResponse) return apiResponse;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
