@@ -1,3 +1,6 @@
+// @ts-ignore — provided natively by Cloudflare Workers runtime
+import { env as cfWorkersEnv } from "cloudflare:workers";
+
 /**
  * Cloudflare D1 + Web Crypto HMAC Session handler for SN Interior Studio's
  * moderated Client Review System.
@@ -126,15 +129,13 @@ async function resolveWorkerEnv(rawEnv: unknown, request: Request): Promise<Work
     candidates.push(rawEnv as Partial<WorkerEnv>);
   }
 
-  // Nitro v3 / TanStack Start on Cloudflare Workers exposes bindings via `cloudflare:workers`
+  // Nitro v3 / TanStack Start on Cloudflare Workers exposes D1/KV/R2 bindings via static `cloudflare:workers` env
   try {
-    const cfModId = "cloudflare:workers";
-    const cfWorkers = (await import(/* @vite-ignore */ cfModId)) as { env?: Partial<WorkerEnv> };
-    if (cfWorkers?.env && typeof cfWorkers.env === "object") {
-      candidates.push(cfWorkers.env);
+    if (cfWorkersEnv && typeof cfWorkersEnv === "object") {
+      candidates.push(cfWorkersEnv as Partial<WorkerEnv>);
     }
   } catch {
-    // Not running inside Cloudflare workerd module context
+    // Ignore outside Cloudflare workerd runtime
   }
 
   // Nitro / h3 request runtime context fallback
